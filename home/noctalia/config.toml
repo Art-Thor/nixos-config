@@ -1,0 +1,276 @@
+# Noctalia: wallpaper-driven rice. Only overrides are listed; the rest is the
+# default (see example.toml in the noctalia source). Changes made in the
+# Settings GUI go to ~/.local/state/noctalia/settings.toml and win over this.
+
+[shell]
+corner_radius_scale = 1.4
+font_family         = "Inter"
+time_format         = "{:%H:%M}"
+
+[shell.animation]
+enabled = true
+speed   = 1.1
+
+[shell.shadow]
+direction = "down"
+alpha     = 0.6
+
+[shell.panel]
+transparency_mode        = "solid"
+borders                  = true
+border_color             = "primary"
+border_width             = 1.0
+shadow                   = true
+launcher_placement       = "floating"
+clipboard_placement      = "floating"
+control_center_placement = "floating"
+wallpaper_placement      = "floating"
+session_placement        = "floating"
+open_near_click_launcher       = true
+open_near_click_clipboard      = true
+open_near_click_control_center = true
+open_near_click_wallpaper      = true
+open_near_click_session        = true
+
+[shell.launcher]
+width        = 820
+default_view = "recent"
+compact      = false
+
+[shell.window_switcher]
+style        = "carousel"
+mru          = true
+show_caption = true
+
+# ── Wallpaper ────────────────────────────────────────────────────────────────
+[wallpaper]
+enabled             = true
+directory           = "/home/art-thor/Wallpapers"
+fill_mode           = "crop"
+transition          = ["disc", "honeycomb", "vortex", "pixel", "melt", "stripes", "golden"]
+transition_duration = 1400
+transition_on_startup = true
+
+[wallpaper.default]
+path = "/home/art-thor/Wallpapers/Aether/aether-dark-4k.jpg"
+
+# ── Theme: colors generated from the wallpaper ───────────────────────────────
+[theme]
+mode             = "dark"
+source           = "wallpaper"   # colours follow the current wallpaper
+builtin          = "Dracula"
+wallpaper_scheme = "faithful"
+terminal_colors  = "palette"     # terminal ANSI colours from the wallpaper too
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids              = ["mango", "ghostty", "gtk3", "gtk4", "btop"]
+
+# ── Bar: floating islands ────────────────────────────────────────────────────
+[bar.main]
+position           = "top"
+thickness          = 38
+background_opacity = 0.0
+compositor_blur    = true
+radius             = 18
+margin_ends        = 10
+margin_edge        = 8
+padding            = 6
+widget_spacing     = 8
+shadow             = true
+capsule            = true
+capsule_fill       = "surface_container"
+capsule_opacity    = 0.78
+capsule_border     = "outline_variant"
+capsule_border_width = 1.0
+
+start  = ["launcher", "workspaces", "active_window"]
+center = ["group:time"]
+end    = ["media", "audio_visualizer", "tray", "group:stats", "group:status", "group:system"]
+
+# Widgets that share one capsule (fewer, calmer bubbles on the right).
+[[bar.main.capsule_group]]
+id             = "stats"
+members        = ["cpu", "ram"]
+fill           = "surface_container"
+border         = "outline_variant"
+padding        = 8.0
+widget_spacing = 10
+
+[[bar.main.capsule_group]]
+id             = "status"
+members        = ["network", "bluetooth", "volume", "brightness", "battery", "mail"]
+fill           = "surface_container"
+border         = "outline_variant"
+padding        = 10.0
+widget_spacing = 14
+
+[[bar.main.capsule_group]]
+id             = "system"
+members        = ["notifications", "control-center", "session"]
+fill           = "surface_container_high"
+border         = "primary"
+padding        = 8.0
+widget_spacing = 12
+
+# ── Dock: macOS-style, hidden until the pointer reaches the bottom edge ──────
+[dock]
+enabled             = true
+position            = "bottom"
+icon_size           = 46
+background_opacity  = 0.6
+compositor_blur     = true
+radius              = 22
+radius_top_left     = 22
+radius_top_right    = 22
+radius_bottom_left  = 22
+radius_bottom_right = 22
+margin_edge         = 10
+shadow              = true
+auto_hide           = true
+reserve_space       = false
+magnification       = true
+magnification_scale = 1.5
+show_dots           = true
+launcher_position   = "start"
+pinned              = ["com.mitchellh.ghostty", "chromium-browser", "org.gnome.Nautilus", "org.telegram.desktop", "md.obsidian.Obsidian", "slack", "vesktop"]
+
+# ── Bar widgets ──────────────────────────────────────────────────────────────
+[widget.workspaces]
+style                     = "focus_hint"
+show_icons                = true
+pill_scale                = 1.1
+active_pill_size          = 3.0
+focused_color             = "secondary"
+occupied_color            = "tertiary"
+empty_color               = "outline_variant"
+# Each bar shows only its own workspaces (1-2 Mac, 3-5 external): empty ones hide.
+hide_when_empty           = true
+
+[widget.active_window]
+max_length = 300
+
+[widget.clock]
+format         = "{:%a %d %b  ·  %H:%M}"
+tooltip_format = "{:%A, %d %B %Y}"
+
+[widget.media]
+hide_when_no_media = true
+circular_album_art = true
+rotate_album_art   = true
+art_size           = 20
+title_scroll       = "while_playing"
+max_length         = 240
+
+[widget.audio_visualizer]
+type      = "audio_visualizer"
+width     = 64
+bands     = 18
+show_wave = true
+color_1   = "primary"
+color_2   = "tertiary"
+
+[widget.cpu]
+type          = "sysmon"
+stat          = "cpu_usage"
+visualization = "graph"
+show_value    = true
+peek          = false
+
+[widget.ram]
+type          = "sysmon"
+stat          = "ram_percent"
+visualization = "graph"
+show_value    = true
+peek          = false
+
+[widget.volume]
+peek = true
+
+[widget.brightness]
+peek = true
+
+[widget.network]
+peek = true
+
+[widget.bluetooth]
+peek = true
+
+# ── Desktop widgets (visible on empty workspaces) ────────────────────────────
+[desktop_widgets]
+enabled      = true
+widget_order = ["viz_big"]
+
+[desktop_widgets.widget.viz_big]
+type   = "fancy_audio_visualizer"
+output = "eDP-1"
+cx     = 756.0
+cy     = 760.0
+box_width  = 900.0
+box_height = 160.0
+
+# ── Plugins ──────────────────────────────────────────────────────────────────
+[plugins]
+enabled = ["ishan0121/wallpaper-deck", "mdj2812/thunderbird-companion", "theblackdon/theme-switcher", "noctalia/wallhaven"]
+
+# Wallpaper Deck: card-deck picker + Wallhaven browser (Aether replacement).
+# Open with Ctrl+Cmd+W, or the cards icon in the bar.
+[plugin_settings."ishan0121/wallpaper-deck"]
+wallpaper_dir               = "~/Wallpapers"
+extra_wallpaper_dir         = "~/Wallpapers/WallHaven"
+include_wallhaven_downloads = true
+scan_subdirectories         = true
+backend_mode                = "native"
+
+# Thunderbird Companion: unread count in the bar, click for recent mail.
+[widget.mail]
+type = "mdj2812/thunderbird-companion:mail"
+
+[plugin_settings."mdj2812/thunderbird-companion"]
+notify_new   = true
+max_messages = 20
+
+# ── Weather + clock (one pill in the bar center) ─────────────────────────────
+[weather]
+enabled         = true
+refresh_minutes = 30
+unit            = "celsius"
+effects         = true
+
+[location]
+auto_locate = false
+address     = "Odesa, Ukraine"
+
+[widget.weather]
+show_condition   = false
+show_temperature = true
+
+[[bar.main.capsule_group]]
+id             = "time"
+members        = ["weather", "clock"]
+fill           = "surface_container"
+border         = "primary"
+padding        = 10.0
+widget_spacing = 12
+
+# ── Screensaver: terminal animation after 5 minutes idle (home/screensaver.nix)
+[idle]
+pre_action_fade_seconds = 1.5
+
+[idle.behavior.screensaver]
+timeout        = 300
+action         = "command"
+command        = "screensaver-start"
+resume_command = "screensaver-stop"
+
+# ── Night light: warmer screen from sunset to sunrise in Odesa (Super+Ctrl+N toggles)
+[nightlight]
+enabled           = true
+temperature_day   = 6500
+temperature_night = 4000
+
+# Wallhaven browser (Aether's library replacement): downloads land where Wallpaper Deck looks.
+[plugin_settings."noctalia/wallhaven"]
+download_dir = "~/Wallpapers/WallHaven"
+browser_placement = "floating"
+browser_open_near_click = true
