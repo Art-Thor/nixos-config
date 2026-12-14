@@ -1,5 +1,5 @@
 # Apps restored from the old Arch/Omarchy install (~/restore/home/migration).
-# Not available for aarch64-linux: Slack, Notion, Zoom, Claude Desktop -> web apps
+# Not available for aarch64-linux: Notion, Zoom, Claude Desktop -> web apps
 # below. Steam has no native ARM client (Asahi needs muvm + FEX), so it is left out.
 { pkgs, lib, inputs, ... }:
 let
@@ -16,12 +16,14 @@ in
 {
   home.packages = with pkgs; [
     # Browsers
-    google-chrome
     inputs.zen-browser.packages.${system}.default
 
     # Chat and work
-    vesktop
     ferdium # Slack workspaces side by side in one sidebar (no ARM Slack desktop app)
+
+    # Proton: native Authenticator (2FA codes); Pass desktop has no ARM build, so it is a web app below
+    proton-authenticator
+    proton-pass-cli
     moonlight-qt
 
     # Office, notes, documents
@@ -106,16 +108,28 @@ in
     github-copilot-cli
   ];
 
+  # Zen is the default browser: links from every app open there.
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = lib.genAttrs [
+      "text/html"
+      "application/xhtml+xml"
+      "x-scheme-handler/http"
+      "x-scheme-handler/https"
+      "x-scheme-handler/about"
+      "x-scheme-handler/unknown"
+    ] (_: "zen-beta.desktop") // {
+      # Kept from the old hand-written list.
+      "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+      "x-scheme-handler/ferdium" = "ferdium.desktop";
+      "x-scheme-handler/opendeck" = "opendeck-handler.desktop";
+      "x-scheme-handler/openaction" = "opendeck-handler.desktop";
+      "x-scheme-handler/streamdeck" = "opendeck-handler.desktop";
+    };
+  };
+
   # Web apps (replace Omarchy's omarchy-launch-webapp launchers).
   xdg.desktopEntries = {
-    discord = {
-      name = "Discord";
-      exec = "vesktop";
-      icon = "discord";
-      terminal = false;
-      categories = [ "Network" ];
-    };
-    slack = webApp "Slack" "https://app.slack.com/client" "slack";
     notion = webApp "Notion" "https://www.notion.so" "notion";
     zoom = webApp "Zoom" "https://app.zoom.us/wc" "zoom";
     claude = webApp "Claude" "https://claude.ai" "claude";
@@ -127,5 +141,6 @@ in
     google-messages = webApp "Google Messages" "https://messages.google.com/web/conversations" "google-messages";
     basecamp = webApp "Basecamp" "https://launchpad.37signals.com" "basecamp";
     hey = webApp "HEY" "https://app.hey.com" "hey";
+    proton-pass = webApp "Proton Pass" "https://pass.proton.me" "proton-pass";
   };
 }

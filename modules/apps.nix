@@ -4,6 +4,20 @@
   # Binaries restored to ~/.local/bin (AI CLIs, AppImages, ...) were built for
   # a regular distro; nix-ld lets them find a dynamic loader and libraries.
   programs.nix-ld.enable = true;
+  # AppImages (OpenDeck in ~/.local/bin) expect a regular distro's libraries;
+  # binfmt makes them run through appimage-run's FHS environment when launched directly.
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+    # OpenDeck's Node.js plugins (PipeWire audio, Corsair, Bluetooth) need node inside the
+    # FHS env. Its AppImage puts an old bundled OpenSSL on LD_LIBRARY_PATH, which breaks
+    # Nix's node, so this node drops that variable first.
+    package = pkgs.appimage-run.override {
+      extraPkgs = p: [
+        (p.writeShellScriptBin "node" ''exec env -u LD_LIBRARY_PATH ${p.nodejs}/bin/node "$@"'')
+      ];
+    };
+  };
   # Libraries for prebuilt Electron apps (e.g. LearnHarness from electron-builder).
   programs.nix-ld.libraries = with pkgs; [
     alsa-lib

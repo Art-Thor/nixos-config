@@ -27,6 +27,8 @@
   boot.loader.efi.canTouchEfiVariables = false;
 
   zramSwap.enable = true;
+  # Swapping to compressed RAM is cheap, so prefer it over dropping file cache.
+  boot.kernel.sysctl."vm.swappiness" = 180;
 
   networking.networkmanager.enable = true;
   # wpa_supplicant has no WPA3 support for the Broadcom chip in Macs.

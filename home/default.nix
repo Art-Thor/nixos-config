@@ -34,7 +34,6 @@
     awscli2
     # Desktop apps
     chromium
-    telegram-desktop
     obsidian
     libreoffice
     localsend

@@ -86,7 +86,7 @@ capsule_border_width = 1.0
 
 start  = ["launcher", "workspaces", "active_window"]
 center = ["group:time"]
-end    = ["media", "audio_visualizer", "tray", "group:stats", "group:status", "group:system"]
+end    = ["media", "audio_visualizer", "tray", "jrohland/claudecode:pill", "group:stats", "group:status", "group:system"]
 
 # Widgets that share one capsule (fewer, calmer bubbles on the right).
 [[bar.main.capsule_group]]
@@ -99,7 +99,7 @@ widget_spacing = 10
 
 [[bar.main.capsule_group]]
 id             = "status"
-members        = ["network", "bluetooth", "volume", "brightness", "battery", "mail"]
+members        = ["network", "bluetooth", "volume", "brightness", "battery"]
 fill           = "surface_container"
 border         = "outline_variant"
 padding        = 10.0
@@ -133,7 +133,7 @@ magnification       = true
 magnification_scale = 1.5
 show_dots           = true
 launcher_position   = "start"
-pinned              = ["com.mitchellh.ghostty", "chromium-browser", "org.gnome.Nautilus", "org.telegram.desktop", "md.obsidian.Obsidian", "slack", "vesktop"]
+pinned              = ["com.mitchellh.ghostty", "zen-beta", "org.gnome.Nautilus", "md.obsidian.Obsidian", "ferdium"]
 
 # ── Bar widgets ──────────────────────────────────────────────────────────────
 [widget.workspaces]
@@ -173,14 +173,14 @@ color_2   = "tertiary"
 [widget.cpu]
 type          = "sysmon"
 stat          = "cpu_usage"
-visualization = "graph"
+visualization = "none"
 show_value    = true
 peek          = false
 
 [widget.ram]
 type          = "sysmon"
-stat          = "ram_percent"
-visualization = "graph"
+stat          = "ram_pct"
+visualization = "none"
 show_value    = true
 peek          = false
 
@@ -211,7 +211,7 @@ box_height = 160.0
 
 # ── Plugins ──────────────────────────────────────────────────────────────────
 [plugins]
-enabled = ["ishan0121/wallpaper-deck", "mdj2812/thunderbird-companion", "theblackdon/theme-switcher", "noctalia/wallhaven"]
+enabled = ["ishan0121/wallpaper-deck", "mdj2812/thunderbird-companion", "theblackdon/theme-switcher", "noctalia/wallhaven", "jrohland/claudecode"]
 
 # Wallpaper Deck: card-deck picker + Wallhaven browser (Aether replacement).
 # Open with Ctrl+Cmd+W, or the cards icon in the bar.
