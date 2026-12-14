@@ -44,6 +44,8 @@
   ];
 
   programs.git.enable = true;
+  # gh logs git into GitHub (credential helper for all repos).
+  programs.gh.enable = true;
   programs.lazygit.enable = true;
 
   programs.neovim = {
